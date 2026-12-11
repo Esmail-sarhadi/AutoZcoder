@@ -309,3 +309,12 @@
   https://github.com/Esmail-sarhadi/zcode-gateway/releases/tag/v3.1.0
 - README و سایت (site-pages) هم لینک‌های دانلود و هشها را به 3.1.0 updating شدند.
 - لینک دانلود Setup با curl بررسی شد (302→200).
+
+### 2026-12-11 18:55 — بازگشت به بیلد رسمی upstream + مهاجرت تمیز
+- بیلد دستی 3.1.0 کنار گذاشته شد. exe رسمی upstream v3.1.0 از GitHub release دانلود و با checksum تأیید شد: `1bcb87b9fd8d9af4…`.
+- exe روی `%LOCALAPPDATA%\Programs\Zcode Gateway\ZcodeGateway.exe` نصب/جایگزین شد (همان هش).
+- تنها موارد منتقل شده: ۶۷ snapshot معتبر اکانت، `mail_config.json` (دامنه + Cloudflare API + inbox)، `generator_options.json`، `auto_generate_config.json`، `registered.json`، `vpn.json` و پوشه `results`. لاگ/profile/screenshot/state مربوط به بیلد دستی منتقل نشد؛ `safe_mode.json` و `rate_limit*.json` به بکاپ منتقل شدند.
+- تنظیمات کلی روی قالب upstream ساخته و فقط کلیدها، pool، models، fingerprint، generator و claims قدیمی爱护 شد؛ `generator.zcodeauto_dir` خالی ماند.
+- بکاپ کامل: `C:/Users/esmail/Downloads/ZcodeGateway-backup-20261211-1843`.
+- تلاش برای ایمپورت ۳۸۵ JWT ثبتشده شکست خورد (`JWT must contain a valid Zcode account ID and expiry`) — منقضی شدهاند؛ فقط همان ۶۷ اکانت معتبر در pool هستند.
+- تأیید نهایی: health 200، version 3.1.0، doctor 0 خطا، mail ready=True با دامنه esmailsarhadi.xyz، `/v1/models` هر دو مدل را میدهد.
